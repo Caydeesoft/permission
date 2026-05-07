@@ -1,39 +1,79 @@
 {
     "name": "caydeesoft/permission",
-    "description": "Laravel user permission package",
+    "description": "A flexible and scalable Laravel permission and role management package.",
+    "keywords": ["laravel", "permissions", "roles", "rbac", "authorization"],
+    "type": "library",
     "homepage": "https://github.com/caydeesoft/permission",
+    "license": "MIT",
+
     "authors": [
-        {
-            "name": "Amir Yousefi",
-            "email": "amiryousefi.it@gmail.com",
-            "homepage": "https://amiryousefi.com"
-        },
         {
             "name": "Dennis K Kiptugen",
             "email": "dennis.kiptoo@caydeesoft.com",
-            "homepage": "https://www.caydeesoft.com"
+            "homepage": "https://www.caydeesoft.com",
+            "role": "Maintainer"
+        },
+        {
+            "name": "Amir Yousefi",
+            "email": "amiryousefi.it@gmail.com",
+            "homepage": "https://amiryousefi.com",
+            "role": "Contributor"
         }
     ],
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Caydeesoft\\Permission\\LaravelPermissionServiceProvider"
-            ]
-        }
+
+    "require": {
+        "php": "^8.1|^8.2|^8.3|^8.4|^8.5",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/auth": "^10.0|^11.0|^12.0",
+        "illuminate/database": "^10.0|^11.0|^12.0"
     },
-    "license": "MIT",
-    "require": {"php": "^8.0|^8.1|^8.2|^8.3|^8.4|^8.5"},
+
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^10.0|^11.0",
+        "fakerphp/faker": "^1.23"
+    },
+
     "autoload": {
         "psr-4": {
             "Caydeesoft\\Permission\\": "src/"
         }
     },
+
+    "autoload-dev": {
+        "psr-4": {
+            "Caydeesoft\\Permission\\Tests\\": "tests/"
+        }
+    },
+
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Caydeesoft\\Permission\\LaravelPermissionServiceProvider"
+            ],
+            "aliases": {
+                "Permission": "Caydeesoft\\Permission\\Facades\\Permission"
+            }
+        }
+    },
+
+    "minimum-stability": "stable",
     "prefer-stable": true,
+
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/caydeesoft"
         }
-    ]
-   
+    ],
+
+    "support": {
+        "issues": "https://github.com/caydeesoft/permission/issues",
+        "source": "https://github.com/caydeesoft/permission"
+    },
+
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
 }
